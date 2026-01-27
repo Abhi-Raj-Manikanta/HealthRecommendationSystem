@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Health Assessments";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">Health Risk Assessments</h1>
+    <p class="lead text-muted">Choose an assessment to get personalized health recommendations</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm hover-card">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <span class="display-1">🩺</span>
+                </div>
+                <h3 class="card-title">Diabetes Risk</h3>
+                <p class="card-text">Assess your risk of developing diabetes based on lifestyle, family history, and health metrics.</p>
+                <a asp-action="Diabetes" class="btn btn-primary">Start Assessment</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm hover-card">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <span class="display-1">❤️</span>
+                </div>
+                <h3 class="card-title">Cardiovascular Risk</h3>
+                <p class="card-text">Evaluate your heart health and risk factors for cardiovascular disease.</p>
+                <a asp-action="Cardiovascular" class="btn btn-primary">Start Assessment</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm hover-card">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <span class="display-1">⚖️</span>
+                </div>
+                <h3 class="card-title">Obesity Risk</h3>
+                <p class="card-text">Analyze your weight management factors and get personalized recommendations.</p>
+                <a asp-action="Obesity" class="btn btn-primary">Start Assessment</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info mt-5">
+    <h5>📋 Before You Begin</h5>
+    <ul class="mb-0">
+        <li>Each assessment takes approximately 5-10 minutes</li>
+        <li>Answer all questions honestly for accurate results</li>
+        <li>You can retake assessments at any time</li>
+        <li>Your data is encrypted and securely stored</li>
+    </ul>
+</div>
+
+<style>
+    .hover-card {
+        transition: transform 0.2s;
+    }
+    .hover-card:hover {
+        transform: translateY(-5px);
+    }
+</style>

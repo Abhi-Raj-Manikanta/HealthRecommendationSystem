@@ -1,0 +1,116 @@
+@model HealthRecommendationProject.Models.ViewModels.ObesityAssessmentViewModel
+@{
+    ViewData["Title"] = "Obesity Risk Assessment";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h2 class="mb-0">⚖️ Obesity Risk Assessment</h2>
+            </div>
+            <div class="card-body p-4">
+                <p class="lead">Please answer the following questions to assess your obesity risk and weight management.</p>
+                
+                <form asp-action="Obesity" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="WaistCircumference" class="form-label fw-bold"></label>
+                        <input asp-for="WaistCircumference" class="form-control" placeholder="e.g., 85" />
+                        <span asp-validation-for="WaistCircumference" class="text-danger"></span>
+                        <small class="form-text text-muted">In centimeters (optional)</small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="PhysicalActivityLevel" class="form-label fw-bold"></label>
+                        <select asp-for="PhysicalActivityLevel" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Sedentary">Sedentary (little to no exercise)</option>
+                            <option value="Light">Light (exercise 1-2 days/week)</option>
+                            <option value="Moderate">Moderate (exercise 3-5 days/week)</option>
+                            <option value="Active">Active (exercise 6-7 days/week)</option>
+                        </select>
+                        <span asp-validation-for="PhysicalActivityLevel" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="DietaryHabits" class="form-label fw-bold"></label>
+                        <select asp-for="DietaryHabits" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Poor">Poor (mostly processed foods, high sugar)</option>
+                            <option value="Fair">Fair (some healthy choices, some processed foods)</option>
+                            <option value="Good">Good (mostly whole foods, balanced diet)</option>
+                            <option value="Excellent">Excellent (whole foods, well-balanced, nutritious)</option>
+                        </select>
+                        <span asp-validation-for="DietaryHabits" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="MealsPerDay" class="form-label fw-bold"></label>
+                        <input asp-for="MealsPerDay" class="form-control" type="number" min="1" max="10" placeholder="e.g., 3" />
+                        <span asp-validation-for="MealsPerDay" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="SnackingFrequency" class="form-label fw-bold"></label>
+                        <select asp-for="SnackingFrequency" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Rarely">Rarely</option>
+                            <option value="Sometimes">Sometimes</option>
+                            <option value="Often">Often</option>
+                            <option value="Very Often">Very Often</option>
+                        </select>
+                        <span asp-validation-for="SnackingFrequency" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="WaterIntake" class="form-label fw-bold"></label>
+                        <select asp-for="WaterIntake" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Less than 4 cups">Less than 4 cups per day</option>
+                            <option value="4-6 cups">4-6 cups per day</option>
+                            <option value="7-8 cups">7-8 cups per day</option>
+                            <option value="More than 8 cups">More than 8 cups per day</option>
+                        </select>
+                        <span asp-validation-for="WaterIntake" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="SleepHours" class="form-label fw-bold"></label>
+                        <input asp-for="SleepHours" class="form-control" type="number" step="0.5" min="0" max="24" placeholder="e.g., 7.5" />
+                        <span asp-validation-for="SleepHours" class="text-danger"></span>
+                        <small class="form-text text-muted">Average hours per night</small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="StressLevel" class="form-label fw-bold"></label>
+                        <select asp-for="StressLevel" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Low">Low</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="High">High</option>
+                        </select>
+                        <span asp-validation-for="StressLevel" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input asp-for="EmotionalEating" class="form-check-input" />
+                            <label asp-for="EmotionalEating" class="form-check-label"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-success btn-lg">Submit Assessment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

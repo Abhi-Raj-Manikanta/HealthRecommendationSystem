@@ -1,0 +1,131 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-3 fw-bold">🧬 Genomic Health Insights Engine</h1>
+    <p class="lead text-muted mt-3">Personalized health recommendations based on your unique profile</p>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 border-primary">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <span class="display-4">🔬</span>
+                </div>
+                <h4 class="card-title">Evidence-Based</h4>
+                <p class="card-text">Our risk assessments are based on established medical guidelines and research.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100 border-success">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <span class="display-4">🎯</span>
+                </div>
+                <h4 class="card-title">Personalized</h4>
+                <p class="card-text">Get customized health recommendations tailored to your specific risk factors.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100 border-info">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <span class="display-4">🔒</span>
+                </div>
+                <h4 class="card-title">Secure & Private</h4>
+                <p class="card-text">Your health data is encrypted and protected with industry-standard security.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-light p-5 rounded mb-5">
+    <h2 class="mb-4">How It Works</h2>
+    <div class="row">
+        <div class="col-md-3 text-center mb-3">
+            <div class="mb-2">
+                <span class="badge bg-primary rounded-circle p-3 fs-4">1</span>
+            </div>
+            <h5>Create Profile</h5>
+            <p class="text-muted">Enter your basic health information</p>
+        </div>
+        <div class="col-md-3 text-center mb-3">
+            <div class="mb-2">
+                <span class="badge bg-primary rounded-circle p-3 fs-4">2</span>
+            </div>
+            <h5>Take Assessments</h5>
+            <p class="text-muted">Complete health risk questionnaires</p>
+        </div>
+        <div class="col-md-3 text-center mb-3">
+            <div class="mb-2">
+                <span class="badge bg-primary rounded-circle p-3 fs-4">3</span>
+            </div>
+            <h5>Get Results</h5>
+            <p class="text-muted">Receive your personalized risk analysis</p>
+        </div>
+        <div class="col-md-3 text-center mb-3">
+            <div class="mb-2">
+                <span class="badge bg-primary rounded-circle p-3 fs-4">4</span>
+            </div>
+            <h5>Take Action</h5>
+            <p class="text-muted">Follow tailored health recommendations</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+                <h3>🩺 Diabetes</h3>
+                <p>Assess your risk of developing type 2 diabetes based on lifestyle, genetics, and health metrics.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-danger text-white h-100">
+            <div class="card-body">
+                <h3>❤️ Cardiovascular</h3>
+                <p>Evaluate your heart health and identify risk factors for cardiovascular disease.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body">
+                <h3>⚖️ Obesity</h3>
+                <p>Analyze weight management factors and receive personalized nutrition and exercise guidance.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center">
+    @if (Context.Session.GetInt32("UserId").HasValue)
+    {
+        <h3 class="mb-4">Ready to get started?</h3>
+        <a asp-controller="Assessment" asp-action="Index" class="btn btn-primary btn-lg me-2">Take an Assessment</a>
+        <a asp-controller="Recommendations" asp-action="Index" class="btn btn-outline-primary btn-lg">View My Recommendations</a>
+    }
+    else
+    {
+        <h3 class="mb-4">Get Started Today</h3>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg me-2">Create Account</a>
+        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-lg">Login</a>
+    }
+</div>
+
+<div class="alert alert-warning mt-5">
+    <h5>⚠️ Medical Disclaimer</h5>
+    <p class="mb-0">
+        This tool provides general health information and risk assessments for educational purposes only. 
+        It is not intended to be a substitute for professional medical advice, diagnosis, or treatment. 
+        Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.
+    </p>
+</div>

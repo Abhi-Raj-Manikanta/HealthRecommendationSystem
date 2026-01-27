@@ -1,0 +1,109 @@
+@model HealthRecommendationProject.Models.ViewModels.RecommendationsViewModel
+@{
+    ViewData["Title"] = "My Health Recommendations";
+}
+
+<div class="mb-4">
+    <h1 class="display-5">Welcome, @Model.UserName</h1>
+    <p class="lead text-muted">Your personalized health recommendations</p>
+</div>
+
+@if (!Model.Recommendations.Any())
+{
+    <div class="alert alert-info">
+        <h5>No Recommendations Yet</h5>
+        <p>You haven't completed any health assessments yet. Start by taking an assessment to get personalized recommendations.</p>
+        <a asp-controller="Assessment" asp-action="Index" class="btn btn-primary">Take an Assessment</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var recommendation in Model.Recommendations)
+        {
+            var badgeClass = recommendation.RiskLevel switch
+            {
+                "Low" => "bg-success",
+                "Moderate" => "bg-warning text-dark",
+                "High" => "bg-danger",
+                "Very High" => "bg-danger",
+                _ => "bg-secondary"
+            };
+            
+            var icon = recommendation.DiseaseType switch
+            {
+                "Diabetes" => "🩺",
+                "Cardiovascular" => "❤️",
+                "Obesity" => "⚖️",
+                _ => "📋"
+            };
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title">@icon @recommendation.DiseaseType</h5>
+                            <span class="badge @badgeClass">@recommendation.RiskLevel Risk</span>
+                        </div>
+                        <p class="card-text text-muted small">
+                            <strong>Risk Score:</strong> @recommendation.RiskScore?.ToString("F1")/100<br />
+                            <strong>Date:</strong> @recommendation.CreatedDate.ToString("MMM dd, yyyy")
+                        </p>
+                        <a asp-action="Details" asp-route-id="@recommendation.RecommendationId" class="btn btn-outline-primary btn-sm">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<div class="mt-5">
+    <h4>Assessment Status</h4>
+    <div class="row g-3 mt-2">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h6>🩺 Diabetes</h6>
+                    @if (Model.HasDiabetesAssessment)
+                    {
+                        <span class="badge bg-success">✓ Completed</span>
+                    }
+                    else
+                    {
+                        <a asp-controller="Assessment" asp-action="Diabetes" class="btn btn-sm btn-primary">Take Assessment</a>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h6>❤️ Cardiovascular</h6>
+                    @if (Model.HasCardiovascularAssessment)
+                    {
+                        <span class="badge bg-success">✓ Completed</span>
+                    }
+                    else
+                    {
+                        <a asp-controller="Assessment" asp-action="Cardiovascular" class="btn btn-sm btn-primary">Take Assessment</a>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h6>⚖️ Obesity</h6>
+                    @if (Model.HasObesityAssessment)
+                    {
+                        <span class="badge bg-success">✓ Completed</span>
+                    }
+                    else
+                    {
+                        <a asp-controller="Assessment" asp-action="Obesity" class="btn btn-sm btn-primary">Take Assessment</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,133 @@
+@model HealthRecommendationProject.Models.ViewModels.CardiovascularAssessmentViewModel
+@{
+    ViewData["Title"] = "Cardiovascular Risk Assessment";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white">
+                <h2 class="mb-0">❤️ Cardiovascular Risk Assessment</h2>
+            </div>
+            <div class="card-body p-4">
+                <p class="lead">Please answer the following questions to assess your cardiovascular risk.</p>
+                
+                <form asp-action="Cardiovascular" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="SmokingStatus" class="form-label fw-bold"></label>
+                        <select asp-for="SmokingStatus" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Never">Never smoked</option>
+                            <option value="Former">Former smoker</option>
+                            <option value="Current">Current smoker</option>
+                        </select>
+                        <span asp-validation-for="SmokingStatus" class="text-danger"></span>
+                    </div>
+                    
+                    <h5 class="mt-4 mb-3">Blood Pressure (Optional)</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="BloodPressureSystolic" class="form-label fw-bold"></label>
+                            <input asp-for="BloodPressureSystolic" class="form-control" placeholder="e.g., 120" />
+                            <span asp-validation-for="BloodPressureSystolic" class="text-danger"></span>
+                            <small class="form-text text-muted">Top number (mmHg)</small>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="BloodPressureDiastolic" class="form-label fw-bold"></label>
+                            <input asp-for="BloodPressureDiastolic" class="form-control" placeholder="e.g., 80" />
+                            <span asp-validation-for="BloodPressureDiastolic" class="text-danger"></span>
+                            <small class="form-text text-muted">Bottom number (mmHg)</small>
+                        </div>
+                    </div>
+                    
+                    <h5 class="mt-4 mb-3">Cholesterol Levels (Optional)</h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <label asp-for="CholesterolTotal" class="form-label fw-bold"></label>
+                            <input asp-for="CholesterolTotal" class="form-control" placeholder="e.g., 200" />
+                            <span asp-validation-for="CholesterolTotal" class="text-danger"></span>
+                            <small class="form-text text-muted">mg/dL</small>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <label asp-for="CholesterolHDL" class="form-label fw-bold"></label>
+                            <input asp-for="CholesterolHDL" class="form-control" placeholder="e.g., 50" />
+                            <span asp-validation-for="CholesterolHDL" class="text-danger"></span>
+                            <small class="form-text text-muted">Good cholesterol</small>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <label asp-for="CholesterolLDL" class="form-label fw-bold"></label>
+                            <input asp-for="CholesterolLDL" class="form-control" placeholder="e.g., 100" />
+                            <span asp-validation-for="CholesterolLDL" class="text-danger"></span>
+                            <small class="form-text text-muted">Bad cholesterol</small>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">@Html.DisplayNameFor(m => m.FamilyHistory)</label>
+                        <div class="form-check">
+                            <input asp-for="FamilyHistory" class="form-check-input" type="radio" value="true" id="cvFamilyYes" />
+                            <label class="form-check-label" for="cvFamilyYes">Yes</label>
+                        </div>
+                        <div class="form-check">
+                            <input asp-for="FamilyHistory" class="form-check-input" type="radio" value="false" id="cvFamilyNo" checked />
+                            <label class="form-check-label" for="cvFamilyNo">No</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="ExerciseFrequency" class="form-label fw-bold"></label>
+                        <select asp-for="ExerciseFrequency" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="None">None</option>
+                            <option value="1-2 days/week">1-2 days per week</option>
+                            <option value="3-4 days/week">3-4 days per week</option>
+                            <option value="5+ days/week">5 or more days per week</option>
+                        </select>
+                        <span asp-validation-for="ExerciseFrequency" class="text-danger"></span>
+                    </div>
+                    
+                    <h5 class="mt-4 mb-3">Symptoms</h5>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="ChestPain" class="form-check-input" />
+                            <label asp-for="ChestPain" class="form-check-label"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input asp-for="Shortness" class="form-check-input" />
+                            <label asp-for="Shortness" class="form-check-label"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="StressLevel" class="form-label fw-bold"></label>
+                        <select asp-for="StressLevel" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Low">Low</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="High">High</option>
+                        </select>
+                        <span asp-validation-for="StressLevel" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-danger btn-lg">Submit Assessment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

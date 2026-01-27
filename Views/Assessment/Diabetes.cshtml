@@ -1,0 +1,110 @@
+@model HealthRecommendationProject.Models.ViewModels.DiabetesAssessmentViewModel
+@{
+    ViewData["Title"] = "Diabetes Risk Assessment";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">🩺 Diabetes Risk Assessment</h2>
+            </div>
+            <div class="card-body p-4">
+                <p class="lead">Please answer the following questions to assess your diabetes risk.</p>
+                
+                <form asp-action="Diabetes" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">@Html.DisplayNameFor(m => m.FamilyHistory)</label>
+                        <div class="form-check">
+                            <input asp-for="FamilyHistory" class="form-check-input" type="radio" value="true" id="familyYes" />
+                            <label class="form-check-label" for="familyYes">Yes</label>
+                        </div>
+                        <div class="form-check">
+                            <input asp-for="FamilyHistory" class="form-check-input" type="radio" value="false" id="familyNo" checked />
+                            <label class="form-check-label" for="familyNo">No</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="PhysicalActivityLevel" class="form-label fw-bold"></label>
+                        <select asp-for="PhysicalActivityLevel" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Sedentary">Sedentary (little to no exercise)</option>
+                            <option value="Light">Light (exercise 1-2 days/week)</option>
+                            <option value="Moderate">Moderate (exercise 3-5 days/week)</option>
+                            <option value="Active">Active (exercise 6-7 days/week)</option>
+                        </select>
+                        <span asp-validation-for="PhysicalActivityLevel" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="DietQuality" class="form-label fw-bold"></label>
+                        <select asp-for="DietQuality" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Poor">Poor (mostly processed foods, high sugar)</option>
+                            <option value="Fair">Fair (some healthy choices, some processed foods)</option>
+                            <option value="Good">Good (mostly whole foods, balanced diet)</option>
+                            <option value="Excellent">Excellent (whole foods, well-balanced, nutritious)</option>
+                        </select>
+                        <span asp-validation-for="DietQuality" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="FastingGlucose" class="form-label fw-bold"></label>
+                        <input asp-for="FastingGlucose" class="form-control" placeholder="e.g., 95" />
+                        <span asp-validation-for="FastingGlucose" class="text-danger"></span>
+                        <small class="form-text text-muted">Normal: 70-99 mg/dL, Prediabetes: 100-125 mg/dL, Diabetes: ≥126 mg/dL</small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="HbA1c" class="form-label fw-bold"></label>
+                        <input asp-for="HbA1c" class="form-control" placeholder="e.g., 5.5" />
+                        <span asp-validation-for="HbA1c" class="text-danger"></span>
+                        <small class="form-text text-muted">Normal: <5.7%, Prediabetes: 5.7-6.4%, Diabetes: ≥6.5%</small>
+                    </div>
+                    
+                    <h5 class="mt-4 mb-3">Symptoms</h5>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="FrequentUrination" class="form-check-input" />
+                            <label asp-for="FrequentUrination" class="form-check-label"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="ExcessiveThirst" class="form-check-input" />
+                            <label asp-for="ExcessiveThirst" class="form-check-label"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="UnexplainedWeightLoss" class="form-check-input" />
+                            <label asp-for="UnexplainedWeightLoss" class="form-check-label"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input asp-for="Fatigue" class="form-check-input" />
+                            <label asp-for="Fatigue" class="form-check-label"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary btn-lg">Submit Assessment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
