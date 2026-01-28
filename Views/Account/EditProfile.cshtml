@@ -3,70 +3,98 @@
     ViewData["Title"] = "Edit Profile";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-8">
-        <div class="card shadow">
-            <div class="card-body p-4">
-                <h2 class="card-title mb-4">@ViewData["Title"]</h2>
+<div class="container-md py-5" style="max-width: 800px;">
+    <div class="fade-in">
+        <!-- Header -->
+        <div class="auth-header text-center mb-5">
+            <h1 class="h3 font-bold mb-2">My Profile</h1>
+            <p class="text-muted">Manage your personal data and clinical baselines</p>
+        </div>
+
+        <div class="card shadow-md border-0">
+            <div class="card-body p-4 p-md-5">
+                <!-- Validation -->
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4 text-xs border-0 shadow-sm">
+                    <i class="bi bi-exclamation-circle me-2"></i> Unable to update profile. Please check the form.
+                </div>
                 
-                <form asp-action="EditProfile" method="post">
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-                    
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label asp-for="FirstName" class="form-label"></label>
-                            <input asp-for="FirstName" class="form-control" />
-                            <span asp-validation-for="FirstName" class="text-danger"></span>
-                        </div>
-                        
-                        <div class="col-md-6 mb-3">
-                            <label asp-for="LastName" class="form-label"></label>
-                            <input asp-for="LastName" class="form-control" />
-                            <span asp-validation-for="LastName" class="text-danger"></span>
-                        </div>
-                    </div>
-                    
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label asp-for="DateOfBirth" class="form-label"></label>
-                            <input asp-for="DateOfBirth" class="form-control" type="date" />
-                            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
-                        </div>
-                        
-                        <div class="col-md-6 mb-3">
-                            <label asp-for="Gender" class="form-label"></label>
-                            <select asp-for="Gender" class="form-select">
-                                <option value="">Select Gender</option>
-                                <option value="Male">Male</option>
-                                <option value="Female">Female</option>
-                                <option value="Other">Other</option>
-                                <option value="Prefer not to say">Prefer not to say</option>
-                            </select>
-                            <span asp-validation-for="Gender" class="text-danger"></span>
+                <form asp-action="EditProfile" method="post" novalidate>
+                    <!-- Personal Info -->
+                    <div class="mb-5 border-bottom pb-4">
+                        <h5 class="text-sm font-bold text-uppercase text-muted tracking-wider mb-4">Identity</h5>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label asp-for="FirstName" class="form-label">First Name</label>
+                                <input asp-for="FirstName" class="form-control" placeholder="John" />
+                                <span asp-validation-for="FirstName" class="text-danger text-xs mt-1 d-block"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="LastName" class="form-label">Last Name</label>
+                                <input asp-for="LastName" class="form-control" placeholder="Doe" />
+                                <span asp-validation-for="LastName" class="text-danger text-xs mt-1 d-block"></span>
+                            </div>
                         </div>
                     </div>
                     
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label asp-for="Height" class="form-label"></label>
-                            <input asp-for="Height" class="form-control" placeholder="e.g., 170" />
-                            <span asp-validation-for="Height" class="text-danger"></span>
-                            <small class="form-text text-muted">In centimeters</small>
-                        </div>
-                        
-                        <div class="col-md-6 mb-3">
-                            <label asp-for="Weight" class="form-label"></label>
-                            <input asp-for="Weight" class="form-control" placeholder="e.g., 70" />
-                            <span asp-validation-for="Weight" class="text-danger"></span>
-                            <small class="form-text text-muted">In kilograms</small>
+                    <!-- Health Info -->
+                    <div class="mb-5">
+                        <h5 class="text-sm font-bold text-uppercase text-muted tracking-wider mb-4">Clinical Biometrics</h5>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+                                <input asp-for="DateOfBirth" class="form-control" type="date" />
+                                <span asp-validation-for="DateOfBirth" class="text-danger text-xs mt-1 d-block"></span>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label asp-for="Gender" class="form-label">Biological Sex</label>
+                                <select asp-for="Gender" class="form-select">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                    <option value="Prefer not to say">Prefer not to say</option>
+                                </select>
+                                <span asp-validation-for="Gender" class="text-danger text-xs mt-1 d-block"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Height" class="form-label">Height</label>
+                                <div class="input-group">
+                                    <input asp-for="Height" class="form-control border-end-0" type="number" step="0.1" min="30" max="300" />
+                                    <span class="input-group-text bg-white text-muted border-start-0">cm</span>
+                                </div>
+                                <span asp-validation-for="Height" class="text-danger text-xs mt-1 d-block"></span>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label asp-for="Weight" class="form-label">Weight</label>
+                                <div class="input-group">
+                                    <input asp-for="Weight" class="form-control border-end-0" type="number" step="0.1" min="2" max="600" />
+                                    <span class="input-group-text bg-white text-muted border-start-0">kg</span>
+                                </div>
+                                <span asp-validation-for="Weight" class="text-danger text-xs mt-1 d-block"></span>
+                            </div>
                         </div>
                     </div>
                     
-                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
-                        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancel</a>
-                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    <div class="d-flex justify-content-end gap-3 pt-4 border-top">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-ghost">Discard Changes</a>
+                        <button type="submit" class="btn btn-primary px-5">
+                            <i class="bi bi-save me-2"></i> Save Profile
+                        </button>
                     </div>
                 </form>
+            </div>
+        </div>
+        
+        <div class="alert alert-info border-0 shadow-sm mt-4">
+            <div class="d-flex">
+                <i class="bi bi-info-circle-fill me-3 fs-5"></i>
+                <div>
+                    <h6 class="font-bold text-sm mb-1">Impact on Assessments</h6>
+                    <p class="text-xs mb-0 op-8">Updating your biometrics here will automatically recalibrate your BMI and associated risk calculations in future assessments.</p>
+                </div>
             </div>
         </div>
     </div>

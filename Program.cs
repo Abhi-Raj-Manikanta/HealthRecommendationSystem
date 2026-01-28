@@ -17,7 +17,6 @@ builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IDiabetesRiskService, DiabetesRiskService>();
 builder.Services.AddScoped<ICardiovascularRiskService, CardiovascularRiskService>();
 builder.Services.AddScoped<IObesityRiskService, ObesityRiskService>();
-builder.Services.AddScoped<IDataSeederService, DataSeederService>();
 
 // Configure session
 builder.Services.AddDistributedMemoryCache();
@@ -26,7 +25,7 @@ builder.Services.AddSession(options =>
     options.IdleTimeout = TimeSpan.FromMinutes(30);
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
-    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
 
 // Add antiforgery for CSRF protection

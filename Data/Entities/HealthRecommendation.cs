@@ -34,6 +34,8 @@ namespace HealthRecommendationProject.Data.Entities
 
         public string? MedicalAdvice { get; set; }
 
+        public int? AssessmentId { get; set; }
+
         public DateTime CreatedDate { get; set; } = DateTime.Now;
 
         // Navigation property

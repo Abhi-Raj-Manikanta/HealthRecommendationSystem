@@ -9,67 +9,156 @@
         "Very High" => "bg-danger",
         _ => "bg-secondary"
     };
+    
+    var borderColor = Model.RiskLevel switch
+    {
+        "Low" => "var(--success-color)",
+        "Moderate" => "var(--warning-color)",
+        "High" => "var(--danger-color)",
+        "Very High" => "var(--danger-color)",
+        _ => "var(--primary-color)"
+    };
+    
+    var icon = Model.DiseaseType switch
+    {
+        "Diabetes" => "🩺",
+        "Cardiovascular" => "❤️",
+        "Obesity" => "⚖️",
+        _ => "📋"
+    };
 }
 
+<!-- Back Button -->
 <div class="mb-4">
-    <a asp-action="Index" class="btn btn-outline-secondary">← Back to Recommendations</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-2"></i>Back to Recommendations
+    </a>
 </div>
 
-<div class="card shadow">
-    <div class="card-header bg-primary text-white">
-        <div class="d-flex justify-content-between align-items-center">
-            <h2 class="mb-0">@Model.DiseaseType Risk Assessment</h2>
-            <span class="badge @badgeClass fs-6">@Model.RiskLevel Risk</span>
-        </div>
-        <small>Assessment Date: @Model.CreatedDate.ToString("MMMM dd, yyyy")</small>
+<!-- Page Header -->
+<div class="mb-5 text-center p-4 rounded-4 bg-light shadow-subtle border border-light-subtle">
+    <span class="badge rounded-pill bg-white text-primary px-3 py-2 mb-3 text-xxs uppercase tracking-wider font-bold border border-primary-subtle shadow-sm" style="font-size: 0.65rem;">
+        <i class="bi bi-file-earmark-medical me-1"></i> Diagnostic Risk Report
+    </span>
+    <h1 class="h3 font-bold mb-2">@Model.DiseaseType Risk Assessment</h1>
+    <p class="text-sm text-muted mb-3">Generation Date: @Model.CreatedDate.ToString("MMMM dd, yyyy")</p>
+    <div class="d-flex justify-content-center">
+        <span class="badge @badgeClass px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.8rem;">
+            Assessment Status: @Model.RiskLevel Risk
+        </span>
     </div>
-    <div class="card-body p-4">
-        <div class="mb-4">
-            <h4>Assessment Summary</h4>
-            <pre class="bg-light p-3 rounded" style="white-space: pre-wrap; font-family: inherit;">@Model.RecommendationText</pre>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Assessment Summary -->
+        <div class="card shadow-lg border-0 fade-in mb-4" style="border-top: 5px solid @borderColor;">
+            <div class="card-body p-5">
+                <h4 class="fw-bold mb-4" style="color: var(--primary-color);">
+                    <i class="bi bi-clipboard-check me-2"></i>Assessment Summary
+                </h4>
+                <div class="bg-light p-4 rounded" style="border-left: 4px solid @borderColor;">
+                    <pre style="white-space: pre-wrap; font-family: inherit; margin-bottom: 0; color: var(--text-dark);">@Model.RecommendationText</pre>
+                </div>
+            </div>
         </div>
         
+        <!-- Medical Advice -->
         @if (!string.IsNullOrEmpty(Model.MedicalAdvice))
         {
-            <div class="mb-4">
-                <h4>⚕️ Medical Advice</h4>
-                <div class="alert alert-warning">
-                    <pre class="mb-0" style="white-space: pre-wrap; font-family: inherit;">@Model.MedicalAdvice</pre>
+            <div class="card shadow-lg border-0 fade-in mb-4" style="border-top: 5px solid var(--danger-color);">
+                <div class="card-body p-5">
+                    <h4 class="fw-bold mb-4" style="color: var(--danger-color);">
+                        <i class="bi bi-heart-pulse me-2"></i>Medical Advice
+                    </h4>
+                    <div class="alert alert-warning" style="border-left: 4px solid var(--danger-color); background: linear-gradient(135deg, rgba(245, 87, 108, 0.1) 0%, rgba(245, 87, 108, 0.05) 100%);">
+                        <pre style="white-space: pre-wrap; font-family: inherit; margin-bottom: 0; color: var(--text-dark);">@Model.MedicalAdvice</pre>
+                    </div>
                 </div>
             </div>
         }
         
+        <!-- Lifestyle Changes -->
         @if (!string.IsNullOrEmpty(Model.LifestyleChanges))
         {
-            <div class="mb-4">
-                <h4>🏃 Lifestyle Changes</h4>
-                <pre class="bg-light p-3 rounded" style="white-space: pre-wrap; font-family: inherit;">@Model.LifestyleChanges</pre>
+            <div class="card shadow-lg border-0 fade-in mb-4" style="border-top: 5px solid var(--primary-color);">
+                <div class="card-body p-5">
+                    <h4 class="fw-bold mb-4" style="color: var(--primary-color);">
+                        <i class="bi bi-person-walking me-2"></i>Lifestyle Changes
+                    </h4>
+                    <div class="bg-light p-4 rounded" style="border-left: 4px solid var(--primary-color);">
+                        <pre style="white-space: pre-wrap; font-family: inherit; margin-bottom: 0; color: var(--text-dark);">@Model.LifestyleChanges</pre>
+                    </div>
+                </div>
             </div>
         }
         
+        <!-- Dietary Recommendations -->
         @if (!string.IsNullOrEmpty(Model.DietaryRecommendations))
         {
-            <div class="mb-4">
-                <h4>🥗 Dietary Recommendations</h4>
-                <pre class="bg-light p-3 rounded" style="white-space: pre-wrap; font-family: inherit;">@Model.DietaryRecommendations</pre>
+            <div class="card shadow-lg border-0 fade-in mb-4" style="border-top: 5px solid var(--success-color);">
+                <div class="card-body p-5">
+                    <h4 class="fw-bold mb-4" style="color: var(--success-color);">
+                        <i class="bi bi-apple me-2"></i>Dietary Recommendations
+                    </h4>
+                    <div class="bg-light p-4 rounded" style="border-left: 4px solid var(--success-color);">
+                        <pre style="white-space: pre-wrap; font-family: inherit; margin-bottom: 0; color: var(--text-dark);">@Model.DietaryRecommendations</pre>
+                    </div>
+                </div>
             </div>
         }
         
+        <!-- Exercise Recommendations -->
         @if (!string.IsNullOrEmpty(Model.ExerciseRecommendations))
         {
-            <div class="mb-4">
-                <h4>💪 Exercise Recommendations</h4>
-                <pre class="bg-light p-3 rounded" style="white-space: pre-wrap; font-family: inherit;">@Model.ExerciseRecommendations</pre>
+            <div class="card shadow-lg border-0 fade-in mb-4" style="border-top: 5px solid var(--info-color);">
+                <div class="card-body p-5">
+                    <h4 class="fw-bold mb-4" style="color: var(--info-color);">
+                        <i class="bi bi-bicycle me-2"></i>Exercise Recommendations
+                    </h4>
+                    <div class="bg-light p-4 rounded" style="border-left: 4px solid var(--info-color);">
+                        <pre style="white-space: pre-wrap; font-family: inherit; margin-bottom: 0; color: var(--text-dark);">@Model.ExerciseRecommendations</pre>
+                    </div>
+                </div>
             </div>
         }
         
-        <div class="alert alert-info mt-4">
-            <strong>Important:</strong> These recommendations are for informational purposes only and should not replace professional medical advice. 
-            Please consult with your healthcare provider before making significant changes to your health routine.
+        <!-- Disclaimer -->
+        <div class="alert alert-info shadow-lg fade-in" style="border-left: 5px solid var(--info-color); background: linear-gradient(135deg, rgba(23, 162, 184, 0.1) 0%, rgba(23, 162, 184, 0.05) 100%);">
+            <h5 class="fw-bold mb-3" style="color: var(--info-color);">
+                <i class="bi bi-exclamation-triangle me-2"></i>Important Medical Disclaimer
+            </h5>
+            <p class="mb-0 small">
+                These recommendations are for informational purposes only and should not replace professional medical advice, diagnosis, or treatment. 
+                Please consult with your healthcare provider before making significant changes to your health routine or starting new exercise programs.
+            </p>
         </div>
         
-        <div class="text-center mt-4">
-            <a asp-controller="Assessment" asp-action="Index" class="btn btn-primary">Take Another Assessment</a>
+        <!-- Action Buttons -->
+        <div class="d-flex gap-2 justify-content-center mt-5 pb-4">
+            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-arrow-left me-2"></i>Back to Recommendations
+            </a>
+            <a asp-controller="Assessment" asp-action="Index" class="btn btn-primary btn-lg">
+                <i class="bi bi-play-circle me-2"></i>Take Another Assessment
+            </a>
         </div>
     </div>
 </div>
+
+<style>
+    .fade-in {
+        animation: fadeIn 0.6s ease-out;
+    }
+    
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

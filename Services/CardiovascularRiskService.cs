@@ -2,6 +2,8 @@ using HealthRecommendationProject.Data;
 using HealthRecommendationProject.Data.Entities;
 using HealthRecommendationProject.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Data.SqlClient;
+using System.Data;
 using System.Text;
 
 namespace HealthRecommendationProject.Services
@@ -22,26 +24,24 @@ namespace HealthRecommendationProject.Services
         {
             try
             {
-                // Save assessment
-                var assessment = new CardiovascularAssessment
-                {
-                    UserId = userId,
-                    SmokingStatus = model.SmokingStatus,
-                    BloodPressureSystolic = model.BloodPressureSystolic,
-                    BloodPressureDiastolic = model.BloodPressureDiastolic,
-                    CholesterolTotal = model.CholesterolTotal,
-                    CholesterolHDL = model.CholesterolHDL,
-                    CholesterolLDL = model.CholesterolLDL,
-                    FamilyHistory = model.FamilyHistory,
-                    ExerciseFrequency = model.ExerciseFrequency,
-                    ChestPain = model.ChestPain,
-                    Shortness = model.Shortness,
-                    StressLevel = model.StressLevel,
-                    AssessmentDate = DateTime.Now
-                };
+                // Save assessment via SP
+                var assessmentIdResult = await _context.Database.SqlQueryRaw<int>(
+                    "EXEC HRS.sp_InsertCardiovascularAssessment @UserId, @SmokingStatus, @BloodPressureSystolic, @BloodPressureDiastolic, @CholesterolTotal, @CholesterolHDL, @CholesterolLDL, @FamilyHistory, @ExerciseFrequency, @ChestPain, @Shortness, @StressLevel",
+                    new SqlParameter("@UserId", userId),
+                    new SqlParameter("@SmokingStatus", model.SmokingStatus),
+                    new SqlParameter("@BloodPressureSystolic", (object?)model.BloodPressureSystolic ?? DBNull.Value),
+                    new SqlParameter("@BloodPressureDiastolic", (object?)model.BloodPressureDiastolic ?? DBNull.Value),
+                    new SqlParameter("@CholesterolTotal", (object?)model.CholesterolTotal ?? DBNull.Value),
+                    new SqlParameter("@CholesterolHDL", (object?)model.CholesterolHDL ?? DBNull.Value),
+                    new SqlParameter("@CholesterolLDL", (object?)model.CholesterolLDL ?? DBNull.Value),
+                    new SqlParameter("@FamilyHistory", model.FamilyHistory),
+                    new SqlParameter("@ExerciseFrequency", model.ExerciseFrequency),
+                    new SqlParameter("@ChestPain", model.ChestPain),
+                    new SqlParameter("@Shortness", model.Shortness),
+                    new SqlParameter("@StressLevel", model.StressLevel)
+                ).ToListAsync();
 
-                _context.CardiovascularAssessments.Add(assessment);
-                await _context.SaveChangesAsync();
+                int assessmentId = assessmentIdResult.FirstOrDefault();
 
                 // Calculate risk score
                 decimal riskScore = CalculateRiskScore(model, profile);
@@ -50,15 +50,30 @@ namespace HealthRecommendationProject.Services
                 // Generate recommendations
                 var recommendation = GenerateRecommendation(userId, riskScore, riskLevel, model, profile);
                 
-                _context.HealthRecommendations.Add(recommendation);
-                await _context.SaveChangesAsync();
+                // Save recommendation via SP
+                var recommendationIdResult = await _context.Database.SqlQueryRaw<int>(
+                    "EXEC HRS.sp_InsertHealthRecommendation @UserId, @DiseaseType, @RiskLevel, @RiskScore, @RecommendationText, @LifestyleChanges, @DietaryRecommendations, @ExerciseRecommendations, @MedicalAdvice, @AssessmentId",
+                    new SqlParameter("@UserId", userId),
+                    new SqlParameter("@DiseaseType", recommendation.DiseaseType),
+                    new SqlParameter("@RiskLevel", recommendation.RiskLevel),
+                    new SqlParameter("@RiskScore", (object?)recommendation.RiskScore ?? DBNull.Value),
+                    new SqlParameter("@RecommendationText", recommendation.RecommendationText),
+                    new SqlParameter("@LifestyleChanges", (object?)recommendation.LifestyleChanges ?? DBNull.Value),
+                    new SqlParameter("@DietaryRecommendations", (object?)recommendation.DietaryRecommendations ?? DBNull.Value),
+                    new SqlParameter("@ExerciseRecommendations", (object?)recommendation.ExerciseRecommendations ?? DBNull.Value),
+                    new SqlParameter("@MedicalAdvice", (object?)recommendation.MedicalAdvice ?? DBNull.Value),
+                    new SqlParameter("@AssessmentId", assessmentId)
+                ).ToListAsync();
+
+                int recommendationId = recommendationIdResult.FirstOrDefault();
+                recommendation.RecommendationId = recommendationId;
 
                 // Log assessment
                 await _auditService.LogActionAsync(
                     userId: userId,
                     action: "INSERT",
                     tableName: "CardiovascularAssessment",
-                    recordId: assessment.AssessmentId,
+                    recordId: assessmentId,
                     newValues: $"Risk Level: {riskLevel}, Risk Score: {riskScore}"
                 );
 

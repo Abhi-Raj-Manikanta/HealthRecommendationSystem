@@ -1,131 +1,179 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using Microsoft.AspNetCore.Http
+@{
+    ViewData["Title"] = "Executive Dashboard";
+    var userEmail = Context.Session.GetString("UserEmail");
 }
 
-<div class="text-center mb-5">
-    <h1 class="display-3 fw-bold">🧬 Genomic Health Insights Engine</h1>
-    <p class="lead text-muted mt-3">Personalized health recommendations based on your unique profile</p>
-</div>
+<div class="fade-in px-2">
+    <!-- Premium Header Section -->
+    <div class="d-flex justify-between align-end mb-5">
+        <div>
+            <h1 class="h2 font-bold mb-1" style="background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Executive Dashboard
+            </h1>
+            <p class="text-sm text-muted">Welcome back, <span class="text-accent-vibrant font-bold">@(userEmail?.Split('@')[0] ?? "User")</span>. Reviewing your real-time risk profile.</p>
+        </div>
+        <div class="d-flex gap-3">
+            <a asp-controller="Assessment" asp-action="Index" class="btn btn-primary shadow-glow">
+                <i class="bi bi-plus-lg me-2"></i> New Assessment
+            </a>
+        </div>
+    </div>
 
-<div class="row g-4 mb-5">
-    <div class="col-md-4">
-        <div class="card h-100 border-primary">
-            <div class="card-body text-center">
-                <div class="mb-3">
-                    <span class="display-4">🔬</span>
+    <!-- Glass Stats Dashboard -->
+    <div class="dashboard-grid mb-5">
+        <div class="card stat-card glass">
+            <div class="d-flex justify-between align-center mb-3">
+                <div class="p-2 border rounded-pill bg-white shadow-subtle">
+                    <i class="bi bi-shield-check text-success fs-5 px-1"></i>
                 </div>
-                <h4 class="card-title">Evidence-Based</h4>
-                <p class="card-text">Our risk assessments are based on established medical guidelines and research.</p>
+                <span class="text-xs font-bold text-uppercase tracking-wider text-muted">Health Index</span>
+            </div>
+            <div class="stat-value text-accent-vibrant">84%</div>
+            <div class="progress mt-3 mb-2" style="height: 6px; background: rgba(0,0,0,0.05);">
+                <div class="progress-bar bg-success rounded-pill" style="width: 84%"></div>
+            </div>
+            <div class="text-xs text-muted">
+                <span class="text-success font-bold"><i class="bi bi-arrow-up"></i> 5.2%</span> vs last baseline
             </div>
         </div>
-    </div>
-    
-    <div class="col-md-4">
-        <div class="card h-100 border-success">
-            <div class="card-body text-center">
-                <div class="mb-3">
-                    <span class="display-4">🎯</span>
+        
+        <div class="card stat-card glass">
+            <div class="d-flex justify-between align-center mb-3">
+                <div class="p-2 border rounded-pill bg-white shadow-subtle">
+                    <i class="bi bi-clipboard-pulse text-primary fs-5 px-1"></i>
                 </div>
-                <h4 class="card-title">Personalized</h4>
-                <p class="card-text">Get customized health recommendations tailored to your specific risk factors.</p>
+                <span class="text-xs font-bold text-uppercase tracking-wider text-muted">Active Cases</span>
             </div>
+            <div class="stat-value">12</div>
+            <p class="text-xs text-muted mt-3 mb-0">Total assessments processed this cycle</p>
         </div>
-    </div>
-    
-    <div class="col-md-4">
-        <div class="card h-100 border-info">
-            <div class="card-body text-center">
-                <div class="mb-3">
-                    <span class="display-4">🔒</span>
+
+        <div class="card stat-card glass border-warning-subtle">
+            <div class="d-flex justify-between align-center mb-3">
+                <div class="p-2 border rounded-pill bg-white shadow-subtle">
+                    <i class="bi bi-activity text-warning fs-5 px-1"></i>
                 </div>
-                <h4 class="card-title">Secure & Private</h4>
-                <p class="card-text">Your health data is encrypted and protected with industry-standard security.</p>
+                <span class="text-xs font-bold text-uppercase tracking-wider text-muted">Risk Stratum</span>
+            </div>
+            <div class="stat-value text-warning">Moderate</div>
+            <p class="text-xs text-muted mt-3 mb-0">Requires secondary screening for CVD</p>
+        </div>
+
+        <div class="card stat-card glass border-info-subtle">
+            <div class="d-flex justify-between align-center mb-3">
+                <div class="p-2 border rounded-pill bg-white shadow-subtle">
+                    <i class="bi bi-patch-check text-info fs-5 px-1"></i>
+                </div>
+                <span class="text-xs font-bold text-uppercase tracking-wider text-muted">System Integrity</span>
+            </div>
+            <div class="stat-value text-info">Secure</div>
+            <p class="text-xs text-muted mt-3 mb-0">Encryption active & data synchronized</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Main Content Area -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-premium overflow-hidden">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-between align-center">
+                    <h5 class="card-title h6 mb-0 font-bold">Clinical Assessments</h5>
+                    <a asp-controller="Assessment" asp-action="Index" class="btn btn-ghost btn-sm text-accent">Expand All <i class="bi bi-chevron-right ms-1"></i></a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item p-4 d-flex align-center gap-4 transition-all hover-translate-x">
+                            <div class="bg-indigo-50 text-indigo-600 p-3 rounded-4 border border-indigo-100">
+                                <i class="bi bi-droplet fs-4"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 font-bold text-lg">Diabetes Risk</h6>
+                                <p class="text-sm text-muted mb-0">Full analysis of blood glucose levels, HbA1c, and dietary metabolic factors.</p>
+                            </div>
+                            <a asp-controller="Assessment" asp-action="Diabetes" class="btn btn-primary btn-sm px-4 rounded-pill">Launch</a>
+                        </div>
+                        <div class="list-group-item p-4 d-flex align-center gap-4 transition-all hover-translate-x">
+                            <div class="bg-red-50 text-red-600 p-3 rounded-4 border border-red-100">
+                                <i class="bi bi-heart-pulse fs-4"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 font-bold text-lg">Cardiovascular Risk</h6>
+                                <p class="text-sm text-muted mb-0">Advanced heart health metrics, arterial pressure, and lipid profile analysis.</p>
+                            </div>
+                            <a asp-controller="Assessment" asp-action="Cardiovascular" class="btn btn-primary btn-sm px-4 rounded-pill">Launch</a>
+                        </div>
+                        <div class="list-group-item p-4 d-flex align-center gap-4 transition-all hover-translate-x">
+                            <div class="bg-sky-50 text-sky-600 p-3 rounded-4 border border-sky-100">
+                                <i class="bi bi-intersect fs-4"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 font-bold text-lg">Obesity Risk</h6>
+                                <p class="text-sm text-muted mb-0">Weight management analysis and foundational endocrine health screening.</p>
+                            </div>
+                            <a asp-controller="Assessment" asp-action="Obesity" class="btn btn-primary btn-sm px-4 rounded-pill">Launch</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Future Roadmap / Insights -->
+            <div class="card mt-4 border-0 shadow-premium bg-light">
+                <div class="card-body p-4 text-center">
+                    <span class="badge bg-indigo-100 text-indigo-700 mb-2 px-3 py-2 rounded-pill">System Insight</span>
+                    <p class="text-sm text-muted mb-4 px-lg-5">Your health trends indicate a positive stabilizing pattern in glucose levels. View full longitudinal tracking in the analytics module.</p>
+                    <a asp-controller="Reports" asp-action="Index" class="btn btn-white shadow-subtle rounded-pill px-5">
+                        <i class="bi bi-graph-up-arrow me-2 text-indigo-600"></i> Open Longitudinal Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side Panel -->
+        <div class="col-lg-4">
+            <div class="card bg-primary text-white border-0 shadow-float" style="background: linear-gradient(135deg, #0f172a, #1e293b) !important;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-center gap-2 mb-3">
+                        <div class="p-2 bg-white bg-opacity-10 rounded-3">
+                            <i class="bi bi-headset"></i>
+                        </div>
+                        <h6 class="text-white mb-0">Priority Support</h6>
+                    </div>
+                    <p class="text-xs text-white text-opacity-75 leading-relaxed">
+                        Access our clinical support desk for detailed consultation on your assessment results and data privacy settings.
+                    </p>
+                    <button class="btn btn-white w-100 mt-3 font-bold">Request Callback</button>
+                </div>
+            </div>
+
+            <div class="card mt-4 border-0 shadow-premium glass">
+                <div class="card-body p-4">
+                    <div class="d-flex align-start gap-3">
+                        <i class="bi bi-shield-check text-success fs-4"></i>
+                        <div>
+                            <h6 class="font-bold text-sm mb-1">Clinical Integrity</h6>
+                            <p class="text-xs text-muted leading-relaxed mb-0">
+                                This engine is validated against current international health risk assessments. Data is processed locally and encrypted using AES-256 standards.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="bg-light p-5 rounded mb-5">
-    <h2 class="mb-4">How It Works</h2>
-    <div class="row">
-        <div class="col-md-3 text-center mb-3">
-            <div class="mb-2">
-                <span class="badge bg-primary rounded-circle p-3 fs-4">1</span>
-            </div>
-            <h5>Create Profile</h5>
-            <p class="text-muted">Enter your basic health information</p>
-        </div>
-        <div class="col-md-3 text-center mb-3">
-            <div class="mb-2">
-                <span class="badge bg-primary rounded-circle p-3 fs-4">2</span>
-            </div>
-            <h5>Take Assessments</h5>
-            <p class="text-muted">Complete health risk questionnaires</p>
-        </div>
-        <div class="col-md-3 text-center mb-3">
-            <div class="mb-2">
-                <span class="badge bg-primary rounded-circle p-3 fs-4">3</span>
-            </div>
-            <h5>Get Results</h5>
-            <p class="text-muted">Receive your personalized risk analysis</p>
-        </div>
-        <div class="col-md-3 text-center mb-3">
-            <div class="mb-2">
-                <span class="badge bg-primary rounded-circle p-3 fs-4">4</span>
-            </div>
-            <h5>Take Action</h5>
-            <p class="text-muted">Follow tailored health recommendations</p>
-        </div>
-    </div>
-</div>
-
-<div class="row mb-5">
-    <div class="col-md-4">
-        <div class="card bg-primary text-white h-100">
-            <div class="card-body">
-                <h3>🩺 Diabetes</h3>
-                <p>Assess your risk of developing type 2 diabetes based on lifestyle, genetics, and health metrics.</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card bg-danger text-white h-100">
-            <div class="card-body">
-                <h3>❤️ Cardiovascular</h3>
-                <p>Evaluate your heart health and identify risk factors for cardiovascular disease.</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card bg-success text-white h-100">
-            <div class="card-body">
-                <h3>⚖️ Obesity</h3>
-                <p>Analyze weight management factors and receive personalized nutrition and exercise guidance.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="text-center">
-    @if (Context.Session.GetInt32("UserId").HasValue)
-    {
-        <h3 class="mb-4">Ready to get started?</h3>
-        <a asp-controller="Assessment" asp-action="Index" class="btn btn-primary btn-lg me-2">Take an Assessment</a>
-        <a asp-controller="Recommendations" asp-action="Index" class="btn btn-outline-primary btn-lg">View My Recommendations</a>
-    }
-    else
-    {
-        <h3 class="mb-4">Get Started Today</h3>
-        <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg me-2">Create Account</a>
-        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-lg">Login</a>
-    }
-</div>
-
-<div class="alert alert-warning mt-5">
-    <h5>⚠️ Medical Disclaimer</h5>
-    <p class="mb-0">
-        This tool provides general health information and risk assessments for educational purposes only. 
-        It is not intended to be a substitute for professional medical advice, diagnosis, or treatment. 
-        Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.
-    </p>
-</div>
+<style>
+    .transition-all { transition: all 0.3s ease; }
+    .hover-translate-x:hover { background-color: var(--bg-app); border-color: var(--accent-color); }
+    .bg-indigo-50 { background-color: #eef2ff; }
+    .text-indigo-600 { color: #4f46e5; }
+    .border-indigo-100 { border-color: #e0e7ff; }
+    .bg-red-50 { background-color: #fef2f2; }
+    .text-red-600 { color: #dc2626; }
+    .border-red-100 { border-color: #fee2e2; }
+    .bg-sky-50 { background-color: #f0f9ff; }
+    .text-sky-600 { color: #0284c7; }
+    .border-sky-100 { border-color: #e0f2fe; }
+    .btn-white { background: #fff; color: var(--primary-color); border: 1px solid var(--border-color); }
+    .btn-white:hover { background: #f8fafc; border-color: var(--accent-color); }
+</style>

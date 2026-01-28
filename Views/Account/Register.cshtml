@@ -1,50 +1,248 @@
 @model HealthRecommendationProject.Models.ViewModels.RegisterViewModel
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = "Establish Credentials";
+    Layout = null;
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow">
-            <div class="card-body p-5">
-                <h2 class="card-title text-center mb-4">Create Your Account</h2>
-                <p class="text-muted text-center mb-4">Join us to get personalized health insights</p>
-                
-                <form asp-action="Register" method="post">
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-                    
-                    <div class="mb-3">
-                        <label asp-for="Email" class="form-label"></label>
-                        <input asp-for="Email" class="form-control" placeholder="your.email@example.com" />
-                        <span asp-validation-for="Email" class="text-danger"></span>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GenomicHealth</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --accent-indigo: #6366f1;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .split-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Branding Side */
+        .brand-side {
+            flex: 1.2;
+            background: url('/brain/69d447ce-5604-49ce-b442-cf7ed6a8d0ca/auth_background_abstract_1769512746103.png') no-repeat center center;
+            background-size: cover;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px;
+            color: white;
+        }
+
+        .brand-side::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.2));
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 1;
+            max-width: 500px;
+        }
+
+        .brand-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Form Side */
+        .form-side {
+            flex: 1;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .auth-form-container {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .header-title {
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .form-control {
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-indigo);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            outline: none;
+        }
+
+        .btn-auth {
+            background: var(--primary-dark);
+            color: white;
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            width: 100%;
+            margin-top: 1rem;
+            transition: background 0.2s, opacity 0.2s;
+        }
+
+        .btn-auth:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .footer-link a {
+            color: var(--accent-indigo);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .validation-summary {
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            color: #991b1b;
+            font-size: 0.85rem;
+        }
+
+        @@media (max-width: 992px) {
+            .brand-side { display: none; }
+            .form-side { flex: 1; padding: 0 5%; }
+        }
+    </style>
+</head> master
+<body>
+    <div class="split-container">
+        <!-- Brand Section -->
+        <div class="brand-side">
+            <div class="brand-content">
+                <div class="brand-logo">
+                    <i class="bi bi-intersect"></i>
+                    GenomicHealth
+                </div>
+                <h2 class="display-4 fw-bold mb-4">Empower your practice with data.</h2>
+                <p class="lead opacity-75">Join thousand of clinicians using our engine for real-time risk stratification and patient insights.</p>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-side">
+            <div class="auth-form-container">
+                <div class="mb-4 d-lg-none">
+                    <div class="brand-logo text-dark fs-3">
+                        <i class="bi bi-intersect text-indigo-600"></i>
+                        GenomicHealth
                     </div>
-                    
-                    <div class="mb-3">
-                        <label asp-for="Password" class="form-label"></label>
-                        <input asp-for="Password" class="form-control" placeholder="Enter a strong password" />
-                        <span asp-validation-for="Password" class="text-danger"></span>
-                        <small class="form-text text-muted">Minimum 8 characters</small>
+                </div>
+
+                <h1 class="header-title">Create account</h1>
+                <p class="header-subtitle">Initialize your professional profile.</p>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="validation-summary">
+                        <div asp-validation-summary="ModelOnly"></div>
                     </div>
-                    
+                }
+
+                <form asp-action="Register" method="post" novalidate>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Work Email Address</label>
+                        <input asp-for="Email" class="form-control" placeholder="physician@genomic.io" required />
+                        <span asp-validation-for="Email" class="text-danger text-xs mt-1 d-block"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Establish Password</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" required />
+                        <p class="text-xs text-muted mt-2">Complexity: 8+ chars with symbols & uppercase.</p>
+                        <span asp-validation-for="Password" class="text-danger text-xs mt-1 d-block"></span>
+                    </div>
+
                     <div class="mb-4">
-                        <label asp-for="ConfirmPassword" class="form-label"></label>
-                        <input asp-for="ConfirmPassword" class="form-control" placeholder="Re-enter your password" />
-                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        <label asp-for="ConfirmPassword" class="form-label">Validate Password</label>
+                        <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="••••••••" required />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger text-xs mt-1 d-block"></span>
                     </div>
-                    
-                    <div class="d-grid">
-                        <button type="submit" class="btn btn-primary btn-lg">Register</button>
+
+                    <div class="mb-4 form-check">
+                        <input class="form-check-input" type="checkbox" id="terms" required />
+                        <label class="form-check-label text-sm" for="terms" style="color: var(--text-muted)">
+                            I accept the <a href="#">Compliance Assessments</a> & <a href="#">Service Terms</a>
+                        </label>
                     </div>
+
+                    <button type="submit" class="btn btn-auth shadow-sm">
+                        Initialize Onboarding
+                    </button>
                 </form>
-                
-                <div class="text-center mt-3">
-                    <p>Already have an account? <a asp-action="Login">Login here</a></p>
+
+                <div class="footer-link">
+                    Already have credentials? <a asp-action="Login">Sign in to Session</a>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+</body>
+</html>

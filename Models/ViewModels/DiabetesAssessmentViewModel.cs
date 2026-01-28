@@ -5,6 +5,7 @@ namespace HealthRecommendationProject.Models.ViewModels
     public class DiabetesAssessmentViewModel
     {
         [Display(Name = "Does anyone in your immediate family (parents, siblings) have diabetes?")]
+        [Required(ErrorMessage = "Please answer the family history question")]
         public bool FamilyHistory { get; set; }
 
         [Required(ErrorMessage = "Please select your physical activity level")]
@@ -15,11 +16,11 @@ namespace HealthRecommendationProject.Models.ViewModels
         [Display(Name = "How would you rate the quality of your diet?")]
         public string DietQuality { get; set; } = string.Empty;
 
-        [Range(0, 500, ErrorMessage = "Fasting glucose must be between 0 and 500 mg/dL")]
+        [Range(20, 1000, ErrorMessage = "Fasting glucose must be between 20 and 1000 mg/dL")]
         [Display(Name = "If you know your fasting blood glucose level, please enter it (mg/dL) - Optional")]
         public decimal? FastingGlucose { get; set; }
 
-        [Range(0, 20, ErrorMessage = "HbA1c must be between 0 and 20%")]
+        [Range(2, 25, ErrorMessage = "HbA1c must be between 2 and 25%")]
         [Display(Name = "If you know your HbA1c level, please enter it (%) - Optional")]
         public decimal? HbA1c { get; set; }
 

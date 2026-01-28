@@ -1,68 +1,138 @@
 @model HealthRecommendationProject.Models.ViewModels.RiskAnalyticsViewModel
 @{
-    ViewData["Title"] = "Health Risk Analytics";
+    ViewData["Title"] = "Risk Insights & Analytics";
 }
 
-<div class="container mt-4">
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="card shadow-sm border-0 bg-light">
-                <div class="card-body text-center py-4">
-                    <h1 class="display-6 fw-bold text-primary mb-2">📊 Population Health Risk Analytics</h1>
-                    <p class="text-muted lead">Distribution of risk levels across the last 15 assessments for each health category.</p>
-                </div>
-            </div>
+<div class="slide-down">
+    <!-- Page Header -->
+    <div class="d-flex justify-between align-center mb-4">
+        @{
+    ViewData["Title"] = "Clinical Analytics Dashboard";
+}
+
+<div class="slide-down px-2">
+    <!-- Premium Header Section -->
+    <div class="d-flex justify-between align-end mb-5">
+        <div>
+            <h1 class="h2 font-bold mb-1" style="background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Clinical Insights & Trends
+            </h1>
+            <p class="text-sm text-muted">A comprehensive analytical breakdown of patient health indicators and risk stratification.</p>
+        </div>
+        <div class="d-flex gap-3">
+            <button class="btn btn-white shadow-subtle rounded-pill">
+                <i class="bi bi-download me-2"></i> Export Data
+            </button>
         </div>
     </div>
 
+    <!-- Analytics Overview -->
     <div class="row g-4">
-        <!-- Diabetes Risk Pie Chart -->
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm border-0">
-                <div class="card-header bg-white border-bottom-0 pt-4 text-center">
-                    <h4 class="fw-bold text-info">Diabetes Risk</h4>
-                </div>
-                <div class="card-body pb-4">
-                    <canvas id="diabetesChart"></canvas>
-                </div>
-            </div>
-        </div>
-
-        <!-- Cardiovascular Risk Pie Chart -->
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm border-0">
-                <div class="card-header bg-white border-bottom-0 pt-4 text-center">
-                    <h4 class="fw-bold text-danger">Cardiovascular Risk</h4>
-                </div>
-                <div class="card-body pb-4">
-                    <canvas id="cardioChart"></canvas>
+        <!-- Diabetes Risk Analytics -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card border-0 shadow-premium h-100 glass">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-between align-center mb-4">
+                        <h5 class="h6 font-bold text-uppercase tracking-wider text-muted mb-0">Diabetes Risk</h5>
+                        <div class="p-2 bg-indigo-50 text-indigo-600 rounded-3">
+                            <i class="bi bi-droplet"></i>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height:240px; width:100%">
+                        <canvas id="diabetesChart"></canvas>
+                    </div>
+                    <div class="mt-4 pt-3 border-top">
+                        <p class="text-xs text-muted mb-0">Analysis based on last 15 longitudinal data points.</p>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Obesity Risk Pie Chart -->
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm border-0">
-                <div class="card-header bg-white border-bottom-0 pt-4 text-center">
-                    <h4 class="fw-bold text-warning">Obesity Risk</h4>
+        <!-- Cardiovascular Analytics -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card border-0 shadow-premium h-100 glass">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-between align-center mb-4">
+                        <h5 class="h6 font-bold text-uppercase tracking-wider text-muted mb-0">Cardiovascular Risk</h5>
+                        <div class="p-2 bg-red-50 text-red-600 rounded-3">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height:240px; width:100%">
+                        <canvas id="cardioChart"></canvas>
+                    </div>
+                    <div class="mt-4 pt-3 border-top">
+                        <p class="text-xs text-muted mb-0">Includes arterial pressure and lipid profile trends.</p>
+                    </div>
                 </div>
-                <div class="card-body pb-4">
-                    <canvas id="obesityChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Obesity & Obesity Analytics -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card border-0 shadow-premium h-100 glass">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-between align-center mb-4">
+                        <h5 class="h6 font-bold text-uppercase tracking-wider text-muted mb-0">Obesity Risk</h5>
+                        <div class="p-2 bg-sky-50 text-sky-600 rounded-3">
+                            <i class="bi bi-intersect"></i>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height:240px; width:100%">
+                        <canvas id="obesityChart"></canvas>
+                    </div>
+                    <div class="mt-4 pt-3 border-top">
+                        <p class="text-xs text-muted mb-0">Metabolic mass index and sedentary factor analysis.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="row mt-5">
-        <div class="col-12">
-            <div class="alert alert-info border-0 shadow-sm">
-                <h5 class="alert-heading fw-bold"><i class="bi bi-info-circle-fill me-2"></i> About these analytics</h5>
-                <hr>
-                <p class="mb-0">These charts visualize the most recent health data trends in our system. "Very High" and "High" risk segments indicate populations that may require immediate medical attention or intervention.</p>
+    <!-- Risk Legend & Details -->
+    <div class="card mt-5 border-0 shadow-premium">
+        <div class="card-header bg-white py-3 border-bottom">
+            <h5 class="card-title h6 mb-0 font-bold">Risk Stratification Legend</h5>
+        </div>
+        <div class="card-body">
+            <div class="row text-center g-4">
+                <div class="col-md-3">
+                    <div class="p-3 border rounded-4 bg-slate-50">
+                        <div class="w-3 h-3 rounded-circle bg-success d-inline-block me-2"></div>
+                        <span class="text-sm font-bold">Low Risk</span>
+                        <p class="text-xs text-muted mt-2 mb-0">Parameters within clinical baseline limits.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 border rounded-4 bg-slate-50">
+                        <div class="w-3 h-3 rounded-circle bg-warning d-inline-block me-2"></div>
+                        <span class="text-sm font-bold">Moderate</span>
+                        <p class="text-xs text-muted mt-2 mb-0">Requires monitoring and lifestyle modification.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 border rounded-4 bg-slate-50">
+                        <div class="w-3 h-3 rounded-circle bg-danger d-inline-block me-2"></div>
+                        <span class="text-sm font-bold">High Risk</span>
+                        <p class="text-xs text-muted mt-2 mb-0">Diagnostic follow-up strongly recommended.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 border rounded-4 bg-slate-50">
+                        <div class="w-3 h-3 rounded-circle bg-secondary d-inline-block me-2"></div>
+                        <span class="text-sm font-bold">No Data</span>
+                        <p class="text-xs text-muted mt-2 mb-0">Insufficient assessment data points available.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+<style>
+    .border-start-4 { border-left-width: 4px !important; }
+    .bg-slate-50 { background-color: #f8fafc; }
+</style>
 
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -70,87 +140,38 @@
         document.addEventListener('DOMContentLoaded', function () {
             const chartOptions = {
                 plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            padding: 20,
-                            font: {
-                                size: 12
-                            }
-                        }
-                    },
-                    tooltip: {
-                        backgroundColor: 'rgba(0,0,0,0.8)',
-                        padding: 10,
-                        titleFont: {
-                            size: 14
-                        },
-                        bodyFont: {
-                            size: 13
-                        }
-                    }
+                    legend: { display: true, position: 'bottom' },
+                    tooltip: { enabled: true }
                 },
                 responsive: true,
-                maintainAspectRatio: true,
-                animation: {
-                    animateRotate: true,
-                    animateScale: true
-                }
+                maintainAspectRatio: false,
+                cutout: '70%'
             };
 
-            const colors = {
-                'Low': '#198754',      // Success Green
-                'Moderate': '#ffc107', // Warning Yellow
-                'High': '#fd7e14',     // Orange
-                'Very High': '#dc3545' // Danger Red
-            };
+            const colors = ['#10b981', '#f59e0b', '#f97316', '#ef4444'];
+            const labels = ['Low', 'Moderate', 'High', 'Critical'];
 
-            const labels = ['Low', 'Moderate', 'High', 'Very High'];
-
-            // Helper function to create chart
-            function createRiskChart(elementId, dataValues) {
-                const ctx = document.getElementById(elementId);
+            function renderChart(id, distribution) {
+                const ctx = document.getElementById(id);
                 if (!ctx) return;
-
                 new Chart(ctx, {
-                    type: 'pie',
+                    type: 'doughnut',
                     data: {
                         labels: labels,
                         datasets: [{
-                            data: dataValues,
-                            backgroundColor: [colors['Low'], colors['Moderate'], colors['High'], colors['Very High']],
-                            hoverOffset: 15,
-                            borderWidth: 2,
-                            borderColor: '#ffffff'
+                            data: [distribution.Low, distribution.Moderate, distribution.High, distribution["Very High"]],
+                            backgroundColor: colors,
+                            borderWidth: 0,
+                            hoverOffset: 4
                         }]
                     },
                     options: chartOptions
                 });
             }
 
-            // Diabetes Chart
-            createRiskChart('diabetesChart', [
-                @Model.DiabetesRiskDistribution["Low"],
-                @Model.DiabetesRiskDistribution["Moderate"],
-                @Model.DiabetesRiskDistribution["High"],
-                @Model.DiabetesRiskDistribution["Very High"]
-            ]);
-
-            // Cardiovascular Chart
-            createRiskChart('cardioChart', [
-                @Model.CardiovascularRiskDistribution["Low"],
-                @Model.CardiovascularRiskDistribution["Moderate"],
-                @Model.CardiovascularRiskDistribution["High"],
-                @Model.CardiovascularRiskDistribution["Very High"]
-            ]);
-
-            // Obesity Chart
-            createRiskChart('obesityChart', [
-                @Model.ObesityRiskDistribution["Low"],
-                @Model.ObesityRiskDistribution["Moderate"],
-                @Model.ObesityRiskDistribution["High"],
-                @Model.ObesityRiskDistribution["Very High"]
-            ]);
+            renderChart('diabetesChart', @Json.Serialize(Model.DiabetesRiskDistribution));
+            renderChart('cardioChart', @Json.Serialize(Model.CardiovascularRiskDistribution));
+            renderChart('obesityChart', @Json.Serialize(Model.ObesityRiskDistribution));
         });
     </script>
 }

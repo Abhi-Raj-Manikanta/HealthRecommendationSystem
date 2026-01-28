@@ -4,7 +4,7 @@ namespace HealthRecommendationProject.Models.ViewModels
 {
     public class ObesityAssessmentViewModel
     {
-        [Range(0, 300, ErrorMessage = "Waist circumference must be between 0 and 300 cm")]
+        [Range(30, 250, ErrorMessage = "Waist circumference must be between 30 and 250 cm")]
         [Display(Name = "If you know your waist circumference, please enter it (cm) - Optional")]
         public decimal? WaistCircumference { get; set; }
 
@@ -30,7 +30,7 @@ namespace HealthRecommendationProject.Models.ViewModels
         public string WaterIntake { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Please enter your average sleep hours")]
-        [Range(0, 24, ErrorMessage = "Sleep hours must be between 0 and 24")]
+        [Range(1, 24, ErrorMessage = "Sleep hours must be between 1 and 24")]
         [Display(Name = "How many hours of sleep do you get on average per night?")]
         public decimal SleepHours { get; set; }
 

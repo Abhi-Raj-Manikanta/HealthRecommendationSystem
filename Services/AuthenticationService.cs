@@ -3,6 +3,8 @@ using HealthRecommendationProject.Data.Entities;
 using HealthRecommendationProject.Helpers;
 using HealthRecommendationProject.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Data.SqlClient;
+using System.Data;
 
 namespace HealthRecommendationProject.Services
 {
@@ -21,8 +23,9 @@ namespace HealthRecommendationProject.Services
         {
             try
             {
+                string trimmedEmail = model.Email.Trim();
                 // Check if email already exists
-                if (await EmailExistsAsync(model.Email))
+                if (await EmailExistsAsync(trimmedEmail))
                 {
                     return (false, "An account with this email already exists.", 0);
                 }
@@ -31,30 +34,27 @@ namespace HealthRecommendationProject.Services
                 string salt = SecurityHelper.GenerateSalt();
                 string passwordHash = SecurityHelper.HashPassword(model.Password, salt);
 
-                // Create new user
-                var user = new User
-                {
-                    Email = model.Email,
-                    PasswordHash = passwordHash,
-                    Salt = salt,
-                    CreatedDate = DateTime.Now,
-                    IsActive = true
-                };
+                // Create new user via SP
+                var userIdResult = await _context.Database.SqlQueryRaw<int>(
+                    "EXEC HRS.sp_RegisterUser @Email, @PasswordHash, @Salt",
+                    new SqlParameter("@Email", trimmedEmail),
+                    new SqlParameter("@PasswordHash", passwordHash),
+                    new SqlParameter("@Salt", salt)
+                ).ToListAsync();
 
-                _context.Users.Add(user);
-                await _context.SaveChangesAsync();
+                int userId = userIdResult.FirstOrDefault();
 
                 // Log registration
                 await _auditService.LogActionAsync(
-                    userId: user.UserId,
+                    userId: userId,
                     action: "REGISTER",
                     tableName: "Users",
-                    recordId: user.UserId,
-                    newValues: $"Email: {user.Email}",
+                    recordId: userId,
+                    newValues: $"Email: {model.Email}",
                     ipAddress: ipAddress
                 );
 
-                return (true, "Registration successful!", user.UserId);
+                return (true, "Registration successful!", userId);
             }
             catch (Exception ex)
             {
@@ -66,7 +66,8 @@ namespace HealthRecommendationProject.Services
         {
             try
             {
-                var user = await GetUserByEmailAsync(model.Email);
+                string trimmedEmail = model.Email.Trim();
+                var user = await GetUserByEmailAsync(trimmedEmail);
 
                 if (user == null)
                 {
@@ -146,12 +147,10 @@ namespace HealthRecommendationProject.Services
 
         public async Task UpdateLastLoginAsync(int userId)
         {
-            var user = await _context.Users.FindAsync(userId);
-            if (user != null)
-            {
-                user.LastLoginDate = DateTime.Now;
-                await _context.SaveChangesAsync();
-            }
+            await _context.Database.ExecuteSqlRawAsync(
+                "EXEC HRS.sp_UpdateLastLogin @UserId",
+                new SqlParameter("@UserId", userId)
+            );
         }
     }
 }

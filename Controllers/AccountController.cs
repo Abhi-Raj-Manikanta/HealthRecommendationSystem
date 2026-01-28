@@ -4,6 +4,8 @@ using HealthRecommendationProject.Models.ViewModels;
 using HealthRecommendationProject.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Data.SqlClient;
+using System.Data;
 
 namespace HealthRecommendationProject.Controllers
 {
@@ -145,29 +147,26 @@ namespace HealthRecommendationProject.Controllers
 
             var userId = HttpContext.Session.GetInt32("UserId")!.Value;
 
-            var profile = new UserProfile
-            {
-                UserId = userId,
-                FirstName = model.FirstName,
-                LastName = model.LastName,
-                DateOfBirth = model.DateOfBirth,
-                Gender = model.Gender,
-                Height = model.Height,
-                Weight = model.Weight,
-                CreatedDate = DateTime.Now,
-                UpdatedDate = DateTime.Now
-            };
+            var profileIdResult = await _context.Database.SqlQueryRaw<int>(
+                "EXEC HRS.sp_UpsertUserProfile @UserId, @FirstName, @LastName, @DateOfBirth, @Gender, @Height, @Weight",
+                new SqlParameter("@UserId", userId),
+                new SqlParameter("@FirstName", model.FirstName),
+                new SqlParameter("@LastName", model.LastName),
+                new SqlParameter("@DateOfBirth", model.DateOfBirth),
+                new SqlParameter("@Gender", model.Gender),
+                new SqlParameter("@Height", (object?)model.Height ?? DBNull.Value),
+                new SqlParameter("@Weight", (object?)model.Weight ?? DBNull.Value)
+            ).ToListAsync();
 
-            _context.UserProfiles.Add(profile);
-            await _context.SaveChangesAsync();
+            var profileId = profileIdResult.FirstOrDefault();
 
             var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "Unknown";
             await _auditService.LogActionAsync(
                 userId: userId,
                 action: "INSERT",
                 tableName: "UserProfiles",
-                recordId: profile.ProfileId,
-                newValues: $"Name: {profile.FirstName} {profile.LastName}",
+                recordId: profileId,
+                newValues: $"Name: {model.FirstName} {model.LastName}",
                 ipAddress: ipAddress
             );
 
@@ -220,15 +219,18 @@ namespace HealthRecommendationProject.Controllers
 
             var oldValues = $"Name: {profile.FirstName} {profile.LastName}, Height: {profile.Height}, Weight: {profile.Weight}";
 
-            profile.FirstName = model.FirstName;
-            profile.LastName = model.LastName;
-            profile.DateOfBirth = model.DateOfBirth;
-            profile.Gender = model.Gender;
-            profile.Height = model.Height;
-            profile.Weight = model.Weight;
-            profile.UpdatedDate = DateTime.Now;
+            var profileIdResult = await _context.Database.SqlQueryRaw<int>(
+                "EXEC HRS.sp_UpsertUserProfile @UserId, @FirstName, @LastName, @DateOfBirth, @Gender, @Height, @Weight",
+                new SqlParameter("@UserId", userId),
+                new SqlParameter("@FirstName", model.FirstName),
+                new SqlParameter("@LastName", model.LastName),
+                new SqlParameter("@DateOfBirth", model.DateOfBirth),
+                new SqlParameter("@Gender", model.Gender),
+                new SqlParameter("@Height", (object?)model.Height ?? DBNull.Value),
+                new SqlParameter("@Weight", (object?)model.Weight ?? DBNull.Value)
+            ).ToListAsync();
 
-            await _context.SaveChangesAsync();
+            var profileId = profileIdResult.FirstOrDefault();
 
             var newValues = $"Name: {profile.FirstName} {profile.LastName}, Height: {profile.Height}, Weight: {profile.Weight}";
             var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "Unknown";
@@ -237,7 +239,7 @@ namespace HealthRecommendationProject.Controllers
                 userId: userId,
                 action: "UPDATE",
                 tableName: "UserProfiles",
-                recordId: profile.ProfileId,
+                recordId: profileId,
                 oldValues: oldValues,
                 newValues: newValues,
                 ipAddress: ipAddress

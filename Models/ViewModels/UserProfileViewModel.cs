@@ -23,11 +23,11 @@ namespace HealthRecommendationProject.Models.ViewModels
         [Display(Name = "Gender")]
         public string Gender { get; set; } = string.Empty;
 
-        [Range(50, 300, ErrorMessage = "Height must be between 50 and 300 cm")]
+        [Range(30, 300, ErrorMessage = "Height must be between 30 and 300 cm")]
         [Display(Name = "Height (cm)")]
         public decimal? Height { get; set; }
 
-        [Range(20, 500, ErrorMessage = "Weight must be between 20 and 500 kg")]
+        [Range(2, 600, ErrorMessage = "Weight must be between 2 and 600 kg")]
         [Display(Name = "Weight (kg)")]
         public decimal? Weight { get; set; }
     }

@@ -1,109 +1,311 @@
 @model HealthRecommendationProject.Models.ViewModels.RecommendationsViewModel
 @{
-    ViewData["Title"] = "My Health Recommendations";
+    ViewData["Title"] = "Clinical Recommendations";
 }
 
-<div class="mb-4">
-    <h1 class="display-5">Welcome, @Model.UserName</h1>
-    <p class="lead text-muted">Your personalized health recommendations</p>
-</div>
-
-@if (!Model.Recommendations.Any())
-{
-    <div class="alert alert-info">
-        <h5>No Recommendations Yet</h5>
-        <p>You haven't completed any health assessments yet. Start by taking an assessment to get personalized recommendations.</p>
-        <a asp-controller="Assessment" asp-action="Index" class="btn btn-primary">Take an Assessment</a>
+<div class="fade-in">
+    <!-- Page Header -->
+    <div class="mb-5 text-center p-4 rounded-4 bg-light shadow-subtle border border-light-subtle">
+        <span class="badge rounded-pill bg-white text-secondary px-3 py-2 mb-3 text-xxs uppercase tracking-wider font-bold border border-secondary-subtle shadow-sm" style="font-size: 0.65rem;">
+            <i class="bi bi-clipboard2-pulse me-1"></i> Personalized Advice
+        </span>
+        <h1 class="h4 font-bold mb-1">Health Insights & Recommendations</h1>
+        <p class="text-sm text-muted">Personalized protocols generated from your medical risk assessments.</p>
     </div>
-}
-else
-{
-    <div class="row g-4">
-        @foreach (var recommendation in Model.Recommendations)
-        {
-            var badgeClass = recommendation.RiskLevel switch
-            {
-                "Low" => "bg-success",
-                "Moderate" => "bg-warning text-dark",
-                "High" => "bg-danger",
-                "Very High" => "bg-danger",
-                _ => "bg-secondary"
-            };
-            
-            var icon = recommendation.DiseaseType switch
-            {
-                "Diabetes" => "🩺",
-                "Cardiovascular" => "❤️",
-                "Obesity" => "⚖️",
-                _ => "📋"
-            };
-            
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <h5 class="card-title">@icon @recommendation.DiseaseType</h5>
-                            <span class="badge @badgeClass">@recommendation.RiskLevel Risk</span>
+
+
+
+    @if (!Model.Recommendations.Any())
+    {
+        <div class="card bg-slate-50 border-dashed py-5 text-center">
+            <div class="card-body">
+                <i class="bi bi-file-earmark-medical text-muted fs-1 mb-3"></i>
+                <h5 class="font-bold">No Data Available</h5>
+                <p class="text-sm text-muted mb-4">You have not completed any health risk assessments yet.</p>
+                <a asp-controller="Assessment" asp-action="Index" class="btn btn-primary">Initiate First Assessment</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Metrics Summary -->
+        <div class="dashboard-grid mb-4">
+            <div class="card stat-card">
+                <span class="stat-label">Total Reports</span>
+                <div class="stat-value">@Model.Recommendations.Count()</div>
+            </div>
+            <div class="card stat-card">
+                <span class="stat-label">Active Protocols</span>
+                <div class="stat-value">@(Model.Recommendations.Count(r => r.RiskLevel != "Low"))</div>
+            </div>
+            <div class="card stat-card">
+                <span class="stat-label">Last Updated</span>
+                <div class="stat-value text-sm">@Model.Recommendations.Max(r => r.CreatedDate).ToString("MMM dd, yyyy")</div>
+            </div>
+        </div>
+
+        <!-- Recommendations Table/List -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="card-title h6 mb-0">Current Risk Profiles</h5>
+            <a asp-controller="Assessment" asp-action="Index" class="btn btn-primary btn-sm rounded-pill px-3">
+                <i class="bi bi-plus-lg me-1"></i> New Evaluation
+            </a>
+        </div>
+        <div class="card-body p-0">
+            <!-- Latest Status Snapshot -->
+            <div class="p-4 bg-slate-50 border-bottom">
+                <p class="text-sm font-bold text-muted text-uppercase tracking-widest mb-4"><i class="bi bi-clock-history me-1"></i> Latest Assessment of Each Risk</p>
+                <div class="row g-4">
+                    <!-- Diabetes Snapshot -->
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center gap-3 p-4 bg-white rounded-4 border shadow-sm h-100 transition-transform hover-scale">
+                            <div class="p-3 bg-indigo-50 text-indigo-600 rounded-4">
+                                <i class="bi bi-droplet fs-4"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <p class="text-sm text-muted mb-2 font-bold uppercase tracking-wider">Diabetes Clinical Report</p>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        @{
+                                            var dRiskColor = Model.LatestDiabetesRisk?.RiskLevel switch {
+                                                "Low" => "text-success",
+                                                "Moderate" => "text-warning",
+                                                "High" => "text-danger",
+                                                "Very High" => "text-danger",
+                                                _ => "text-muted"
+                                            };
+                                        }
+                                        <span class="fs-4 font-bold @dRiskColor">@(Model.LatestDiabetesRisk?.RiskLevel ?? "No Data")</span>
+                                        @if (Model.LatestDiabetesRisk != null)
+                                        {
+                                            <span class="w-2 h-2 rounded-circle @(Model.LatestDiabetesRisk.RiskLevel == "High" || Model.LatestDiabetesRisk.RiskLevel == "Very High" ? "bg-danger" : Model.LatestDiabetesRisk.RiskLevel == "Moderate" ? "bg-warning" : "bg-success")"></span>
+                                        }
+                                    </div>
+                                    @if (Model.LatestDiabetesRisk != null)
+                                    {
+                                        <a asp-action="Details" asp-route-id="@Model.LatestDiabetesRisk.RecommendationId" class="text-xs font-bold text-primary text-decoration-none hover-underline">Full Report <i class="bi bi-arrow-right"></i></a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="Assessment" asp-action="Diabetes" class="text-xs font-bold text-primary text-decoration-none hover-underline">Start <i class="bi bi-plus-lg"></i></a>
+                                    }
+                                </div>
+                                @if (Model.LatestDiabetesRisk != null)
+                                {
+                                    <div class="d-flex justify-content-between align-items-center text-xxs font-semibold uppercase tracking-wider">
+                                        <span class="text-slate-500">Score: @Model.LatestDiabetesRisk.RiskScore?.ToString("F1")%</span>
+                                        <span class="text-slate-400">@Model.LatestDiabetesRisk.CreatedDate.ToString("MMM dd, yyyy")</span>
+                                    </div>
+                                }
+                            </div>
                         </div>
-                        <p class="card-text text-muted small">
-                            <strong>Risk Score:</strong> @recommendation.RiskScore?.ToString("F1")/100<br />
-                            <strong>Date:</strong> @recommendation.CreatedDate.ToString("MMM dd, yyyy")
-                        </p>
-                        <a asp-action="Details" asp-route-id="@recommendation.RecommendationId" class="btn btn-outline-primary btn-sm">View Details</a>
+                    </div>
+
+                    <!-- Cardio Snapshot -->
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center gap-3 p-4 bg-white rounded-4 border shadow-sm h-100 transition-transform hover-scale">
+                            <div class="p-3 bg-red-50 text-red-600 rounded-4">
+                                <i class="bi bi-heart-pulse fs-4"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <p class="text-sm text-muted mb-2 font-bold uppercase tracking-wider">Cardiovascular Health Report</p>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        @{
+                                            var cRiskColor = Model.LatestCardioRisk?.RiskLevel switch {
+                                                "Low" => "text-success",
+                                                "Moderate" => "text-warning",
+                                                "High" => "text-danger",
+                                                "Very High" => "text-danger",
+                                                _ => "text-muted"
+                                            };
+                                        }
+                                        <span class="fs-4 font-bold @cRiskColor">@(Model.LatestCardioRisk?.RiskLevel ?? "No Data")</span>
+                                        @if (Model.LatestCardioRisk != null)
+                                        {
+                                            <span class="w-2 h-2 rounded-circle @(Model.LatestCardioRisk.RiskLevel == "High" || Model.LatestCardioRisk.RiskLevel == "Very High" ? "bg-danger" : Model.LatestCardioRisk.RiskLevel == "Moderate" ? "bg-warning" : "bg-success")"></span>
+                                        }
+                                    </div>
+                                    @if (Model.LatestCardioRisk != null)
+                                    {
+                                        <a asp-action="Details" asp-route-id="@Model.LatestCardioRisk.RecommendationId" class="text-xs font-bold text-primary text-decoration-none hover-underline">Full Report <i class="bi bi-arrow-right"></i></a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="Assessment" asp-action="Cardiovascular" class="text-xs font-bold text-primary text-decoration-none hover-underline">Start <i class="bi bi-plus-lg"></i></a>
+                                    }
+                                </div>
+                                @if (Model.LatestCardioRisk != null)
+                                {
+                                    <div class="d-flex justify-content-between align-items-center text-xxs font-semibold uppercase tracking-wider">
+                                        <span class="text-slate-500">Score: @Model.LatestCardioRisk.RiskScore?.ToString("F1")%</span>
+                                        <span class="text-slate-400">@Model.LatestCardioRisk.CreatedDate.ToString("MMM dd, yyyy")</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Obesity Snapshot -->
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center gap-3 p-4 bg-white rounded-4 border shadow-sm h-100 transition-transform hover-scale">
+                            <div class="p-3 bg-sky-50 text-sky-600 rounded-4">
+                                <i class="bi bi-intersect fs-4"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <p class="text-sm text-muted mb-2 font-bold uppercase tracking-wider">Obesity Assessment Report</p>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        @{
+                                            var oRiskColor = Model.LatestObesityRisk?.RiskLevel switch {
+                                                "Low" => "text-success",
+                                                "Moderate" => "text-warning",
+                                                "High" => "text-danger",
+                                                "Very High" => "text-danger",
+                                                _ => "text-muted"
+                                            };
+                                        }
+                                        <span class="fs-4 font-bold @oRiskColor">@(Model.LatestObesityRisk?.RiskLevel ?? "No Data")</span>
+                                        @if (Model.LatestObesityRisk != null)
+                                        {
+                                            <span class="w-2 h-2 rounded-circle @(Model.LatestObesityRisk.RiskLevel == "High" || Model.LatestObesityRisk.RiskLevel == "Very High" ? "bg-danger" : Model.LatestObesityRisk.RiskLevel == "Moderate" ? "bg-warning" : "bg-success")"></span>
+                                        }
+                                    </div>
+                                    @if (Model.LatestObesityRisk != null)
+                                    {
+                                        <a asp-action="Details" asp-route-id="@Model.LatestObesityRisk.RecommendationId" class="text-xs font-bold text-primary text-decoration-none hover-underline">Full Report <i class="bi bi-arrow-right"></i></a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="Assessment" asp-action="Obesity" class="text-xs font-bold text-primary text-decoration-none hover-underline">Start <i class="bi bi-plus-lg"></i></a>
+                                    }
+                                </div>
+                                @if (Model.LatestObesityRisk != null)
+                                {
+                                    <div class="d-flex justify-content-between align-items-center text-xxs font-semibold uppercase tracking-wider">
+                                        <span class="text-slate-500">Score: @Model.LatestObesityRisk.RiskScore?.ToString("F1")%</span>
+                                        <span class="text-slate-400">@Model.LatestObesityRisk.CreatedDate.ToString("MMM dd, yyyy")</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        }
-    </div>
-}
+            <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="text-xs font-bold text-muted ps-4">DISEASE MODULE</th>
+                                <th class="text-xs font-bold text-muted">RISK STATUS</th>
+                                <th class="text-xs font-bold text-muted text-center">SCORE</th>
+                                <th class="text-xs font-bold text-muted">ASSESSMENT DATE</th>
+                                <th class="text-xs font-bold text-muted pe-4 text-end">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var rec in Model.Recommendations)
+                            {
+                                var badgeStyle = rec.RiskLevel switch
+                                {
+                                    "Low" => "background-color: #d1fae5; color: #065f46;",
+                                    "Moderate" => "background-color: #fef3c7; color: #92400e;",
+                                    "High" => "background-color: #fee2e2; color: #991b1b;",
+                                    "Very High" => "background-color: #fef2f2; color: #991b1b; border: 1px solid #ef4444;",
+                                    _ => "background-color: #f1f5f9; color: #475569;"
+                                };
+                                
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex align-center gap-3">
+                                            <div class="p-2 rounded-3 bg-slate-100">
+                                                @if(rec.DiseaseType == "Diabetes") { <i class="bi bi-droplet text-primary"></i> }
+                                                else if(rec.DiseaseType == "Cardiovascular") { <i class="bi bi-heart-pulse text-danger"></i> }
+                                                else { <i class="bi bi-scale text-info"></i> }
+                                            </div>
+                                            <span class="font-semibold">@rec.DiseaseType Risk</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge" style="@badgeStyle">@rec.RiskLevel</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="font-mono text-sm">@rec.RiskScore?.ToString("F1")%</span>
+                                    </td>
+                                    <td class="text-sm text-muted">
+                                        @rec.CreatedDate.ToString("MMM dd, yyyy")
+                                    </td>
+                                    <td class="pe-4 text-end">
+                                        <div class="d-flex justify-content-end gap-2">
+                                            <a asp-action="Details" asp-route-id="@rec.RecommendationId" class="btn btn-ghost btn-sm">Full Report</a>
+                                            <button type="button" class="btn btn-ghost btn-sm text-danger" 
+                                                    onclick="confirmDelete(@rec.RecommendationId, '@rec.DiseaseType')">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
 
-<div class="mt-5">
-    <h4>Assessment Status</h4>
-    <div class="row g-3 mt-2">
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h6>🩺 Diabetes</h6>
-                    @if (Model.HasDiabetesAssessment)
-                    {
-                        <span class="badge bg-success">✓ Completed</span>
-                    }
-                    else
-                    {
-                        <a asp-controller="Assessment" asp-action="Diabetes" class="btn btn-sm btn-primary">Take Assessment</a>
-                    }
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content glass border-0 shadow-float rounded-4">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title font-bold text-sm">Confirm Deletion</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body py-4 text-center">
+                    <div class="p-3 bg-red-50 text-red-600 rounded-circle d-inline-block mb-3">
+                        <i class="bi bi-exclamation-triangle fs-3"></i>
+                    </div>
+                    <p class="text-sm text-muted mb-0">Are you sure you want to delete the <span id="deleteDiseaseName" class="font-bold text-dark"></span> assessment report? This action cannot be undone.</p>
+                </div>
+                <div class="modal-footer border-0 pt-0 flex-column gap-2 mb-2">
+                    <form asp-action="Delete" method="post" id="deleteForm" class="w-100">
+                        <input type="hidden" name="recommendationId" id="deleteId" value="" />
+                        <button type="submit" class="btn btn-danger w-100 rounded-pill" onclick="this.disabled=true; this.innerText='Deleting...'; this.form.submit();">Delete Report</button>
+                    </form>
+                    <button type="button" class="btn btn-ghost btn-sm w-100" data-bs-dismiss="modal">Cancel</button>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h6>❤️ Cardiovascular</h6>
-                    @if (Model.HasCardiovascularAssessment)
-                    {
-                        <span class="badge bg-success">✓ Completed</span>
-                    }
-                    else
-                    {
-                        <a asp-controller="Assessment" asp-action="Cardiovascular" class="btn btn-sm btn-primary">Take Assessment</a>
-                    }
-                </div>
+    </div>
+
+    <!-- External Analytics Shortcut -->
+    <div class="card mt-4 bg-primary text-white border-0" style="background-color: var(--primary-color) !important;">
+        <div class="card-body d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="text-white mb-1">Population Insights</h5>
+                <p class="text-xs opacity-75 mb-0">Compare your risk profile with anonymized aggregate data in our clinical analytics dashboard.</p>
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h6>⚖️ Obesity</h6>
-                    @if (Model.HasObesityAssessment)
-                    {
-                        <span class="badge bg-success">✓ Completed</span>
-                    }
-                    else
-                    {
-                        <a asp-controller="Assessment" asp-action="Obesity" class="btn btn-sm btn-primary">Take Assessment</a>
-                    }
-                </div>
-            </div>
+            <a asp-controller="Reports" asp-action="Index" class="btn btn-light btn-sm">Open Analytics</a>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        function confirmDelete(id, name) {
+            document.getElementById('deleteId').value = id;
+            document.getElementById('deleteDiseaseName').innerText = name;
+            var modalEl = document.getElementById('deleteModal');
+            var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+            modal.show();
+        }
+    </script>
+}
+
+<style>
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .border-dashed { border-style: dashed !important; border-width: 2px !important; }
+    .table thead th { border-top: none; }
+</style>

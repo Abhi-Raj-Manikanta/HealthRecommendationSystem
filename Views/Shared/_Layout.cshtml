@@ -4,100 +4,128 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Genomic Health Insights</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap & Icons -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/HealthRecommendationProject.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-primary border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
-                    🧬 Genomic Health Insights
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-white" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        @if (Context.Session.GetInt32("UserId").HasValue)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-white" asp-area="" asp-controller="Assessment" asp-action="Index">Health Assessments</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-white" asp-area="" asp-controller="Recommendations" asp-action="Index">My Recommendations</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-white" asp-area="" asp-controller="Reports" asp-action="Index">Risk Analytics</a>
-                            </li>
-                        }
-                    </ul>
-                    <ul class="navbar-nav">
-                        @if (Context.Session.GetInt32("UserId").HasValue)
-                        {
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    👤 @Context.Session.GetString("UserEmail")
-                                </a>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="EditProfile">My Profile</a></li>
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Logout">Logout</a></li>
-                                </ul>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-white" asp-controller="Account" asp-action="Login">Login</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-white" asp-controller="Account" asp-action="Register">Register</a>
-                            </li>
-                        }
-                    </ul>
+    <div class="app-wrapper">
+        <!-- Premium Glass Top Navigation -->
+        <nav class="top-navbar glass shadow-sm">
+            <div class="container-fluid d-flex align-items-center">
+                <div class="sidebar-brand me-4">
+                    <i class="bi bi-intersect text-accent-vibrant me-2 fs-3"></i>
+                    <span style="font-family: 'Outfit', sans-serif; font-size: 1.25rem;" class="font-bold">Genomic<span class="text-accent-vibrant">Health</span></span>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <div class="nav-links d-none d-lg-flex flex-grow-1">
+                    <a asp-controller="Home" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        Dashboard
+                    </a>
+                    <a asp-controller="Assessment" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Assessment" ? "active" : "")">
+                        <i class="bi bi-shield-plus"></i>
+                        Assessments
+                    </a>
+                    <a asp-controller="Reports" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Reports" ? "active" : "")">
+                        <i class="bi bi-bar-chart-steps"></i>
+                        Analytics
+                    </a>
+                    <a asp-controller="Recommendations" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Recommendations" ? "active" : "")">
+                        <i class="bi bi-clipboard2-pulse"></i>
+                        Advice
+                    </a>
+                </div>
+
+                <div class="ms-auto d-flex align-items-center gap-3">
+                    @if (Context.Session.GetString("UserEmail") != null)
+                    {
+                        <div class="dropdown">
+                            <button class="btn btn-ghost d-flex align-items-center gap-2 border-0 shadow-none" type="button" data-bs-toggle="dropdown">
+                                <div class="avatar shadow-subtle border-0 bg-primary text-white d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; border-radius: 50%; font-size: 0.8rem;">
+                                    @(Context.Session.GetString("UserEmail")?.Substring(0, 1).ToUpper() ?? "U")
+                                </div>
+                                <span class="d-none d-md-inline text-sm font-semibold">@Context.Session.GetString("UserEmail")</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end glass border-0 shadow-float mt-2 p-2" style="border-radius: 12px;">
+                                <li>
+                                    <h6 class="dropdown-header text-xxs text-uppercase text-muted fw-bold">Management</h6>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item rounded-3 mb-1" asp-controller="Account" asp-action="EditProfile">
+                                        <i class="bi bi-person-gear me-2"></i> Profile Settings
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item rounded-3" asp-controller="Home" asp-action="Privacy">
+                                        <i class="bi bi-shield-lock me-2"></i> Privacy Policy
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider opacity-10"></li>
+                                <li>
+                                    <form asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
+                                        <button type="submit" class="dropdown-item rounded-3 text-danger">
+                                            <i class="bi bi-box-arrow-left me-2"></i> Sign Out
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-ghost btn-sm border-0" asp-controller="Account" asp-action="Login">Login</a>
+                            <a class="btn btn-primary btn-sm rounded-pill px-3" asp-controller="Account" asp-action="Register">Register</a>
+                        </div>
+                    }
+                    <button class="btn btn-ghost d-lg-none" type="button" id="mobileMenuToggle">
+                        <i class="bi bi-list fs-4"></i>
+                    </button>
                 </div>
             </div>
         </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @if (TempData["SuccessMessage"] != null)
-            {
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    @TempData["SuccessMessage"]
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
+
+        <div class="main-body" id="mainContent">
+            @{
+                var containerClass = ViewData["FullWidth"] is true ? "container-fluid px-lg-5" : "container-lg";
             }
-            @if (TempData["ErrorMessage"] != null)
-            {
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    @TempData["ErrorMessage"]
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            }
-            @RenderBody()
-        </main>
+            <main class="@containerClass py-5">
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4" role="alert">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <div>@TempData["SuccessMessage"]</div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4" role="alert">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <div>@TempData["ErrorMessage"]</div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @RenderBody()
+            </main>
+        </div>
     </div>
 
-    <footer class="border-top footer text-muted mt-5">
-        <div class="container">
-            &copy; 2026 - Genomic Health Insights Engine - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-            <p class="text-muted small mt-2">
-                <strong>Disclaimer:</strong> This tool provides general health information and risk assessments. 
-                It is not a substitute for professional medical advice, diagnosis, or treatment. 
-                Always consult with a qualified healthcare provider for medical concerns.
-            </p>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/validation-enhancements.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
